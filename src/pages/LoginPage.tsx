@@ -36,14 +36,14 @@ export const LoginPage: React.FC = () => {
                 {/* Logo/Brand */}
                 <div className="text-center mb-8">
                     <h1 className="text-3xl font-bold text-corporate-emerald mb-2">TaxAudit</h1>
-                    <p className="text-text-secondary">Sistema de Gestión de Tiempos</p>
+                    <p className="text-modal-text-secondary">Sistema de Gestión de Tiempos</p>
                 </div>
 
                 {/* Login Card */}
                 <div className="bg-corporate-darker border border-border-subtle rounded-2xl p-8 shadow-2xl">
                     <div className="flex items-center gap-2 mb-6">
                         <LogIn className="w-6 h-6 text-corporate-emerald" />
-                        <h2 className="text-2xl font-bold text-text-primary">Iniciar Sesión</h2>
+                        <h2 className="text-2xl font-bold text-modal-text-primary">Iniciar Sesión</h2>
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-4">

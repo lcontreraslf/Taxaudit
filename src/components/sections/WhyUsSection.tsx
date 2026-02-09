@@ -44,11 +44,11 @@ export const WhyUsSection: React.FC = () => {
                         return (
                             <div
                                 key={index}
-                                className="flex gap-6 p-6 bg-[#111827]/50 border border-[#1F2937] rounded-xl hover:border-[#EAB308]/30 transition-all duration-300"
+                                className="flex gap-6 p-6 bg-[#111827]/50 border border-[#1F2937] rounded-xl hover:border-corporate-emerald/30 transition-all duration-300"
                             >
                                 <div className="flex-shrink-0">
-                                    <div className="w-16 h-16 bg-[#EAB308]/10 rounded-lg flex items-center justify-center">
-                                        <Icon className="w-8 h-8 text-[#EAB308]" />
+                                    <div className="w-16 h-16 bg-corporate-emerald/10 rounded-lg flex items-center justify-center">
+                                        <Icon className="w-8 h-8 text-corporate-emerald" />
                                     </div>
                                 </div>
                                 <div>

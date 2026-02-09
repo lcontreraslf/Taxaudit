@@ -70,10 +70,10 @@ export const Modal: React.FC<ModalProps> = ({
                 >
                     {/* Header */}
                     <div className="flex items-center justify-between p-6 border-b border-border-subtle">
-                        <h2 className="text-xl font-bold text-text-primary">{title}</h2>
+                        <h2 className="text-xl font-bold text-modal-text-primary">{title}</h2>
                         <button
                             onClick={onClose}
-                            className="text-text-muted hover:text-text-primary transition-colors p-1 hover:bg-border-subtle rounded-lg"
+                            className="text-modal-text-secondary hover:text-modal-text-primary transition-colors p-1 hover:bg-border-subtle rounded-lg"
                             aria-label="Cerrar"
                         >
                             <X size={20} />

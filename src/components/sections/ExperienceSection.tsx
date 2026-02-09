@@ -48,12 +48,12 @@ export const ExperienceSection: React.FC = () => {
                             return (
                                 <div
                                     key={index}
-                                    className="text-center p-8 bg-[#0B1C2D] border border-[#1F2937] rounded-xl hover:border-[#EAB308]/30 transition-all duration-300"
+                                    className="text-center p-8 bg-[#0B1C2D] border border-[#1F2937] rounded-xl hover:border-corporate-emerald/30 transition-all duration-300"
                                 >
-                                    <div className="inline-flex items-center justify-center w-16 h-16 bg-[#EAB308]/10 rounded-full mb-4">
-                                        <Icon className="w-8 h-8 text-[#EAB308]" />
+                                    <div className="inline-flex items-center justify-center w-16 h-16 bg-corporate-emerald/10 rounded-full mb-4">
+                                        <Icon className="w-8 h-8 text-corporate-emerald" />
                                     </div>
-                                    <div className="text-5xl font-bold text-[#EAB308] mb-2">
+                                    <div className="text-4xl sm:text-5xl font-bold text-corporate-emerald mb-2">
                                         {metric.value}{metric.suffix}
                                     </div>
                                     <div className="text-lg text-[#9CA3AF]">{metric.label}</div>

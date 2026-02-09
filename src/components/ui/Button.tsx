@@ -18,9 +18,9 @@ export const Button: React.FC<ButtonProps> = ({
     const baseStyles = 'inline-flex items-center justify-center gap-2 font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-corporate-dark disabled:opacity-50 disabled:cursor-not-allowed';
 
     const variants = {
-        primary: 'bg-corporate-emerald text-white hover:bg-corporate-emerald-dark focus:ring-corporate-emerald shadow-md hover:shadow-lg active:bg-corporate-emerald-dark',
-        secondary: 'bg-transparent text-text-primary border-2 border-border-light hover:bg-border-subtle focus:ring-border-light',
-        ghost: 'bg-transparent text-corporate-emerald hover:bg-corporate-emerald/10 focus:ring-corporate-emerald',
+        primary: 'bg-corporate-emerald text-corporate-dark hover:bg-corporate-emerald-dark focus:ring-corporate-emerald shadow-md hover:shadow-lg active:bg-corporate-emerald-dark',
+        secondary: 'bg-transparent text-modal-text-primary border border-border-light hover:bg-border-subtle focus:ring-border-light',
+        ghost: 'bg-transparent text-modal-text-secondary hover:text-modal-text-primary hover:bg-border-subtle focus:ring-border-subtle',
         danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-md hover:shadow-lg'
     };
 

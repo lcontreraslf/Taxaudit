@@ -33,8 +33,8 @@ export const TimesheetStats: React.FC = () => {
             label: 'Tasa de Utilización',
             value: `${utilizationRate.toFixed(1)}%`,
             icon: TrendingUp,
-            color: utilizationRate >= 70 ? 'text-green-400' : 'text-yellow-400',
-            bgColor: utilizationRate >= 70 ? 'bg-green-500/10' : 'bg-yellow-500/10',
+            color: utilizationRate >= 70 ? 'text-green-400' : 'text-corporate-emerald-light',
+            bgColor: utilizationRate >= 70 ? 'bg-green-500/10' : 'bg-corporate-emerald/10',
         },
         {
             label: 'Pendientes Aprobación',
@@ -52,7 +52,7 @@ export const TimesheetStats: React.FC = () => {
                     <div className="flex items-start justify-between">
                         <div>
                             <p className="text-sm text-text-secondary mb-1">{stat.label}</p>
-                            <p className="text-3xl font-bold text-text-primary">{stat.value}</p>
+                                    <p className="text-2xl sm:text-3xl font-bold text-text-primary">{stat.value}</p>
                         </div>
                         <div className={`p-3 rounded-lg ${stat.bgColor}`}>
                             <stat.icon className={stat.color} size={24} />

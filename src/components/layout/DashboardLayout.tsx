@@ -18,15 +18,15 @@ export const DashboardLayout: React.FC = () => {
             />
 
             {/* Main Content - Adjusts margin based on sidebar state */}
-            <div className={`transition-all duration-300 ${isSidebarCollapsed ? 'lg:ml-20' : 'lg:ml-64'}`}>
+            <div className={`transition-all duration-300 ml-0 ${isSidebarCollapsed ? 'lg:ml-20' : 'lg:ml-64'}`}>
                 <DashboardHeader
                     onMenuClick={() => setIsMobileSidebarOpen(true)}
                     title={pageTitle}
                 />
 
                 {/* Page Content */}
-                <main className="p-4 lg:p-6">
-                    <div className="bg-corporate-darker border border-border-light rounded-xl p-6">
+                <main className="p-3 sm:p-4 lg:p-6">
+                    <div className="bg-corporate-darker border border-border-light rounded-xl p-4 sm:p-6">
                         <Outlet context={{ setPageTitle }} />
                     </div>
                 </main>

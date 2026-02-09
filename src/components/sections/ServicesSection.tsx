@@ -45,8 +45,8 @@ export const ServicesSection: React.FC = () => {
                         return (
                             <Card key={index}>
                                 <div className="flex flex-col h-full">
-                                    <div className="w-14 h-14 bg-[#EAB308]/10 rounded-lg flex items-center justify-center mb-4">
-                                        <Icon className="w-7 h-7 text-[#EAB308]" />
+                                    <div className="w-14 h-14 bg-corporate-emerald/10 rounded-lg flex items-center justify-center mb-4">
+                                        <Icon className="w-7 h-7 text-corporate-emerald" />
                                     </div>
                                     <h3 className="text-xl font-semibold text-white mb-3">
                                         {service.title}

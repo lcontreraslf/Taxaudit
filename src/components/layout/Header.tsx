@@ -41,7 +41,7 @@ export const Header: React.FC = () => {
                 <div className="flex items-center justify-between h-20">
                     {/* Logo */}
                     <div className="flex-shrink-0">
-                        <h1 className="text-2xl font-bold text-[#EAB308]">TaxAudit</h1>
+                        <h1 className="text-2xl font-bold text-corporate-emerald">TaxAudit</h1>
                     </div>
 
                     {/* Desktop Navigation */}
@@ -50,7 +50,7 @@ export const Header: React.FC = () => {
                             <button
                                 key={item.id}
                                 onClick={() => scrollToSection(item.id)}
-                                className="text-white hover:text-[#EAB308] transition-colors duration-200 font-medium"
+                                className="text-white hover:text-corporate-emerald transition-colors duration-200 font-medium"
                             >
                                 {item.label}
                             </button>
@@ -70,7 +70,7 @@ export const Header: React.FC = () => {
                     {/* Mobile Menu Button */}
                     <button
                         onClick={toggleMobileMenu}
-                        className="md:hidden text-white hover:text-[#EAB308] transition-colors"
+                        className="md:hidden text-white hover:text-corporate-emerald transition-colors"
                         aria-label="Toggle menu"
                     >
                         {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}

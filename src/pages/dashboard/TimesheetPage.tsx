@@ -13,8 +13,8 @@ export const TimesheetPage: React.FC = () => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-text-primary">Registro de Tiempo</h1>
-                    <p className="text-text-secondary mt-1">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-text-primary">Registro de Tiempo</h1>
+                    <p className="text-sm sm:text-base text-text-secondary mt-1">
                         Registra y gestiona tus horas de trabajo profesional
                     </p>
                 </div>

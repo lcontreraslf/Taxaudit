@@ -20,7 +20,7 @@ const SERVICE_TYPE_LABELS: Record<ServiceType, string> = {
 // Status labels and colors
 const STATUS_CONFIG: Record<TimesheetStatus, { label: string; color: string }> = {
     borrador: { label: 'Borrador', color: 'bg-gray-500/20 text-gray-400 border-gray-500/30' },
-    enviado: { label: 'Enviado', color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30' },
+    enviado: { label: 'Enviado', color: 'bg-corporate-emerald/20 text-corporate-emerald-light border-corporate-emerald/30' },
     aprobado: { label: 'Aprobado', color: 'bg-green-500/20 text-green-400 border-green-500/30' },
 };
 
@@ -117,35 +117,35 @@ export const TimesheetList: React.FC = () => {
                 {showFilters && (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-text-secondary mb-1.5">
+                            <label className="block text-sm font-medium text-modal-text-primary mb-1.5">
                                 Desde
                             </label>
                             <input
                                 type="date"
                                 value={filters.dateFrom || ''}
                                 onChange={(e) => setFilters({ dateFrom: e.target.value })}
-                                className="w-full px-4 py-2 bg-corporate-darker border border-border-subtle rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-corporate-emerald"
+                                className="w-full px-4 py-2 bg-corporate-darker dark:bg-corporate-darker bg-light-bg-secondary border border-border-subtle dark:border-border-subtle border-light-border rounded-lg text-modal-text-primary dark:text-modal-text-primary text-light-text-primary placeholder-modal-text-secondary dark:placeholder-modal-text-secondary placeholder-light-text-muted focus:outline-none focus:ring-2 focus:ring-corporate-emerald [&::-webkit-calendar-picker-indicator]:rounded-md"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-text-secondary mb-1.5">
+                            <label className="block text-sm font-medium text-modal-text-primary mb-1.5">
                                 Hasta
                             </label>
                             <input
                                 type="date"
                                 value={filters.dateTo || ''}
                                 onChange={(e) => setFilters({ dateTo: e.target.value })}
-                                className="w-full px-4 py-2 bg-corporate-darker border border-border-subtle rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-corporate-emerald"
+                                className="w-full px-4 py-2 bg-corporate-darker dark:bg-corporate-darker bg-light-bg-secondary border border-border-subtle dark:border-border-subtle border-light-border rounded-lg text-modal-text-primary dark:text-modal-text-primary text-light-text-primary placeholder-modal-text-secondary dark:placeholder-modal-text-secondary placeholder-light-text-muted focus:outline-none focus:ring-2 focus:ring-corporate-emerald [&::-webkit-calendar-picker-indicator]:rounded-md"
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-text-secondary mb-1.5">
+                            <label className="block text-sm font-medium text-modal-text-primary mb-1.5">
                                 Estado
                             </label>
                             <select
                                 value={filters.status || ''}
                                 onChange={(e) => setFilters({ status: e.target.value as TimesheetStatus || undefined })}
-                                className="w-full px-4 py-2 bg-corporate-darker border border-border-subtle rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-corporate-emerald"
+                                className="w-full px-4 py-2 bg-corporate-darker border border-border-subtle rounded-lg text-modal-text-primary focus:outline-none focus:ring-2 focus:ring-corporate-emerald"
                             >
                                 <option value="">Todos</option>
                                 <option value="borrador">Borrador</option>

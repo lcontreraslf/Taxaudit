@@ -53,10 +53,10 @@ export const MobileMenu: React.FC = () => {
                 <div className="flex flex-col h-full">
                     {/* Header */}
                     <div className="flex items-center justify-between p-6 border-b border-[#1F2937]">
-                        <h2 className="text-xl font-bold text-[#EAB308]">Menú</h2>
+                        <h2 className="text-xl font-bold text-corporate-emerald">Menú</h2>
                         <button
                             onClick={closeMobileMenu}
-                            className="text-white hover:text-[#EAB308] transition-colors"
+                            className="text-white hover:text-corporate-emerald transition-colors"
                             aria-label="Close menu"
                         >
                             <X size={24} />
@@ -70,7 +70,7 @@ export const MobileMenu: React.FC = () => {
                                 <li key={item.id}>
                                     <button
                                         onClick={() => scrollToSection(item.id)}
-                                        className="block w-full text-left text-lg text-white hover:text-[#EAB308] transition-colors py-3 border-b border-[#1F2937] hover:border-[#EAB308]/30"
+                                        className="block w-full text-left text-lg text-white hover:text-corporate-emerald transition-colors py-3 border-b border-[#1F2937] hover:border-corporate-emerald/30"
                                     >
                                         {item.label}
                                     </button>

@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useTimesheetStore } from '../../store/timesheetStore';
 import { useAuthStore } from '../../store/authStore';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
+import { LoadingSpinner } from '../ui/LoadingSpinner';
 import { timesheetEntrySchema, calculateDuration } from '../../lib/timesheetSchema';
 import type { ServiceType, TimesheetStatus } from '../../types';
-import { X } from 'lucide-react';
+import { X, Calendar, Building2, FileText } from 'lucide-react';
 
 interface TimesheetFormProps {
     onClose: () => void;
@@ -41,6 +42,14 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
 
     const existingEntry = editEntryId ? getEntryById(editEntryId) : null;
 
+    // Obtener hora actual en formato HH:mm
+    const getCurrentTime = () => {
+        const now = new Date();
+        const hours = now.getHours().toString().padStart(2, '0');
+        const minutes = now.getMinutes().toString().padStart(2, '0');
+        return `${hours}:${minutes}`;
+    };
+
     const [formData, setFormData] = useState({
         date: existingEntry?.date || new Date().toISOString().split('T')[0],
         clientId: existingEntry?.clientId || '',
@@ -48,7 +57,7 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
         serviceType: existingEntry?.serviceType || '' as ServiceType,
         activity: existingEntry?.activity || '',
         description: existingEntry?.description || '',
-        startTime: existingEntry?.startTime || '',
+        startTime: existingEntry?.startTime || getCurrentTime(),
         endTime: existingEntry?.endTime || '',
         duration: existingEntry?.duration || 0,
         billable: existingEntry?.billable ?? true,
@@ -57,6 +66,7 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
 
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [manualDuration, setManualDuration] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     // Filter projects by selected client
     const availableProjects = MOCK_PROJECTS.filter(
@@ -100,8 +110,46 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
         setErrors((prev) => ({ ...prev, duration: '' }));
     };
 
-    const handleSubmit = (e: React.FormEvent, status: TimesheetStatus = 'borrador') => {
+    // Validar si todos los campos obligatorios están completos
+    const isFormValid = useMemo(() => {
+        return !!(
+            formData.date &&
+            formData.clientId &&
+            formData.projectId &&
+            formData.serviceType &&
+            formData.description &&
+            formData.startTime &&
+            formData.endTime
+        );
+    }, [formData]);
+
+    const handleSubmit = async (e: React.FormEvent, status: TimesheetStatus = 'borrador') => {
         e.preventDefault();
+
+        if (status === 'enviado' && !isFormValid) {
+            // Mostrar errores de validación
+            const entryData = {
+                ...formData,
+                userId: user?.id || '1',
+                status,
+            };
+            try {
+                timesheetEntrySchema.parse(entryData);
+            } catch (error: any) {
+                const fieldErrors: Record<string, string> = {};
+                error.errors?.forEach((err: any) => {
+                    const field = err.path[0];
+                    fieldErrors[field] = err.message;
+                });
+                setErrors(fieldErrors);
+            }
+            return;
+        }
+
+        setIsSubmitting(true);
+
+        // Simular delay de API para mostrar spinner
+        await new Promise(resolve => setTimeout(resolve, 500));
 
         const entryData = {
             ...formData,
@@ -116,12 +164,14 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
                 const success = updateEntry(editEntryId, entryData);
                 if (!success) {
                     alert('No se puede editar una entrada que no está en borrador');
+                    setIsSubmitting(false);
                     return;
                 }
             } else {
                 addEntry(entryData);
             }
 
+            setIsSubmitting(false);
             onClose();
         } catch (error: any) {
             const fieldErrors: Record<string, string> = {};
@@ -130,30 +180,45 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
                 fieldErrors[field] = err.message;
             });
             setErrors(fieldErrors);
+            setIsSubmitting(false);
         }
     };
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="bg-corporate-darker border border-border-light rounded-xl w-full max-w-4xl">
+        <div 
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4 transition-opacity duration-200"
+            onClick={onClose}
+            aria-label="Cerrar modal"
+        >
+            <div 
+                className="bg-corporate-darker border border-border-light rounded-xl w-full max-w-2xl max-h-[95vh] overflow-y-auto shadow-2xl transform transition-all duration-300 scale-100"
+                onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-title"
+            >
                 {/* Header */}
-                <div className="bg-corporate-darker border-b border-border-light px-6 py-4 flex items-center justify-between">
-                    <h2 className="text-xl font-bold text-text-primary">
+                <div className="bg-corporate-darker border-b border-border-light px-4 sm:px-6 py-4 flex items-center justify-between sticky top-0 bg-corporate-darker z-10 shadow-sm">
+                    <h2 id="modal-title" className="text-lg sm:text-xl font-bold text-modal-text-primary font-sans">
                         {editEntryId ? 'Editar Registro' : 'Nueva Entrada'}
                     </h2>
                     <button
                         onClick={onClose}
-                        className="text-text-muted hover:text-text-primary transition-colors"
+                        className="text-modal-text-secondary hover:text-modal-text-primary transition-colors p-1 hover:bg-border-subtle rounded-lg"
+                        aria-label="Cerrar modal"
                     >
                         <X size={20} />
                     </button>
                 </div>
 
                 {/* Form */}
-                <form onSubmit={(e) => handleSubmit(e, 'borrador')} className="p-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        {/* Left Column */}
-                        <div className="space-y-3">
+                <form onSubmit={(e) => handleSubmit(e, 'borrador')} className="p-4 sm:p-6 space-y-6">
+                    {/* Sección 1: Información Básica */}
+                    <div className="space-y-4">
+                        <div className="flex items-center gap-3 pb-3 border-b border-border-subtle">
+                            <Calendar className="w-5 h-5 text-corporate-emerald flex-shrink-0" />
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <Input
                                 label="Fecha"
                                 variant="text"
@@ -163,8 +228,39 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
                                 onChange={handleChange}
                                 error={errors.date}
                                 required
+                                aria-label="Fecha del registro"
                             />
+                            <Input
+                                label="Hora Inicio"
+                                variant="text"
+                                type="time"
+                                name="startTime"
+                                value={formData.startTime}
+                                onChange={handleChange}
+                                error={errors.startTime}
+                                required
+                                aria-label="Hora de inicio"
+                            />
+                            <Input
+                                label="Hora Fin"
+                                variant="text"
+                                type="time"
+                                name="endTime"
+                                value={formData.endTime}
+                                onChange={handleChange}
+                                error={errors.endTime}
+                                required
+                                aria-label="Hora de fin"
+                            />
+                        </div>
+                    </div>
 
+                    {/* Sección 2: Cliente y Proyecto */}
+                    <div className="space-y-4">
+                        <div className="flex items-center gap-3 pb-3 border-b border-border-subtle">
+                            <Building2 className="w-5 h-5 text-corporate-emerald flex-shrink-0" />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <Input
                                 label="Cliente"
                                 variant="select"
@@ -174,8 +270,8 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
                                 options={MOCK_CLIENTS}
                                 error={errors.clientId}
                                 required
+                                aria-label="Seleccionar cliente"
                             />
-
                             <Input
                                 label="Proyecto"
                                 variant="select"
@@ -186,8 +282,8 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
                                 error={errors.projectId}
                                 required
                                 disabled={!formData.clientId}
+                                aria-label="Seleccionar proyecto"
                             />
-
                             <Input
                                 label="Tipo de Servicio"
                                 variant="select"
@@ -197,104 +293,65 @@ export const TimesheetForm: React.FC<TimesheetFormProps> = ({ onClose, editEntry
                                 options={SERVICE_TYPES}
                                 error={errors.serviceType}
                                 required
-                            />
-                        </div>
-
-                        {/* Right Column */}
-                        <div className="space-y-3">
-                            <Input
-                                label="Actividad"
-                                variant="text"
-                                name="activity"
-                                value={formData.activity}
-                                onChange={handleChange}
-                                error={errors.activity}
-                                placeholder="Ej: Preparación declaración IVA"
-                                required
-                            />
-
-                            <Input
-                                label="Descripción"
-                                variant="textarea"
-                                name="description"
-                                value={formData.description}
-                                onChange={handleChange}
-                                error={errors.description}
-                                placeholder="Describe el trabajo..."
-                                required
+                                aria-label="Seleccionar tipo de servicio"
                             />
                         </div>
                     </div>
 
-                    {/* Time Tracking Row */}
-                    <div className="grid grid-cols-3 gap-4 mb-4">
-                        <Input
-                            label="Inicio"
-                            variant="text"
-                            type="time"
-                            name="startTime"
-                            value={formData.startTime}
-                            onChange={handleChange}
-                            error={errors.startTime}
-                            required
-                        />
-                        <Input
-                            label="Fin"
-                            variant="text"
-                            type="time"
-                            name="endTime"
-                            value={formData.endTime}
-                            onChange={handleChange}
-                            error={errors.endTime}
-                            required
-                        />
-                        <Input
-                            label="Horas"
-                            variant="number"
-                            name="duration"
-                            value={formData.duration}
-                            onChange={handleDurationChange}
-                            error={errors.duration}
-                            step="0.25"
-                            min="0"
-                            required
-                        />
-                    </div>
-
-                    {/* Billable & Notes Row */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div className="flex items-center gap-3 h-10">
-                            <input
-                                type="checkbox"
-                                id="billable"
-                                name="billable"
-                                checked={formData.billable}
-                                onChange={handleChange}
-                                className="w-4 h-4 rounded border-border-light bg-corporate-darker text-corporate-emerald focus:ring-2 focus:ring-corporate-emerald"
-                            />
-                            <label htmlFor="billable" className="text-sm font-medium text-text-secondary">
-                                Facturable
-                            </label>
+                    {/* Sección 3: Descripción */}
+                    <div className="space-y-4">
+                        <div className="flex items-center gap-3 pb-3 border-b border-border-subtle">
+                            <FileText className="w-5 h-5 text-corporate-emerald flex-shrink-0" />
                         </div>
                         <Input
-                            label="Notas"
-                            variant="text"
-                            name="notes"
-                            value={formData.notes}
+                            label="Descripción"
+                            variant="textarea"
+                            name="description"
+                            value={formData.description}
                             onChange={handleChange}
-                            placeholder="Observaciones (opcional)"
+                            error={errors.description}
+                            placeholder="Describe detalladamente el trabajo realizado..."
+                            required
+                            aria-label="Descripción del trabajo"
                         />
                     </div>
 
                     {/* Actions */}
-                    <div className="flex gap-3 pt-2 border-t border-border-subtle">
-                        <Button type="submit" variant="secondary" size="sm">
+                    <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border-subtle">
+                        <Button 
+                            type="submit" 
+                            variant="secondary" 
+                            size="md" 
+                            className="w-full sm:w-auto order-2 sm:order-1"
+                            disabled={isSubmitting}
+                        >
                             Guardar Borrador
                         </Button>
-                        <Button type="button" variant="primary" size="sm" onClick={(e) => handleSubmit(e, 'enviado')}>
-                            Guardar y Enviar
+                        <Button 
+                            type="button" 
+                            variant="primary" 
+                            size="md" 
+                            onClick={(e) => handleSubmit(e, 'enviado')} 
+                            className="w-full sm:w-auto order-1 sm:order-2"
+                            disabled={!isFormValid || isSubmitting}
+                        >
+                            {isSubmitting ? (
+                                <>
+                                    <LoadingSpinner size="sm" />
+                                    Enviando...
+                                </>
+                            ) : (
+                                'Guardar y Enviar'
+                            )}
                         </Button>
-                        <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+                        <Button 
+                            type="button" 
+                            variant="ghost" 
+                            size="md" 
+                            onClick={onClose} 
+                            className="w-full sm:w-auto order-3"
+                            disabled={isSubmitting}
+                        >
                             Cancelar
                         </Button>
                     </div>

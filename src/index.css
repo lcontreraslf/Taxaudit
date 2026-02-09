@@ -64,11 +64,155 @@
   p {
     line-height: 1.7;
   }
+
+  /* Date input styles - Dark mode */
+  .dark input[type="date"],
+  .dark input[type="time"] {
+    color-scheme: dark;
+    background-color: #111827;
+    color: #E6E9F0;
+  }
+
+  .dark input[type="date"]::-webkit-calendar-picker-indicator,
+  .dark input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.8;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .dark input[type="date"]::-webkit-calendar-picker-indicator:hover,
+  .dark input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+  }
+
+  /* Date input styles - Light mode */
+  input[type="date"],
+  input[type="time"] {
+    color-scheme: light;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.7;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 4px;
+    transition: all 0.2s ease;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator:hover,
+  input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 6px;
+  }
+
+  /* Estilos para calendarios desplegables y selects */
+  .dark select {
+    color-scheme: dark;
+    border-radius: 8px;
+  }
+
+  select {
+    color-scheme: light;
+    border-radius: 8px !important;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+
+  .dark select {
+    border-radius: 8px !important;
+  }
+
+  /* Estilos para el dropdown del calendario (Chrome/Edge) */
+  .dark input[type="date"]::-webkit-datetime-edit,
+  .dark input[type="time"]::-webkit-datetime-edit {
+    border-radius: 8px;
+  }
+
+  input[type="date"]::-webkit-datetime-edit,
+  input[type="time"]::-webkit-datetime-edit {
+    border-radius: 8px;
+  }
+
+  /* Estilos para el calendario desplegable */
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    border-radius: 6px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    border-radius: 6px;
+  }
+
+  /* Mejorar border-radius de inputs de fecha y time */
+  .dark input[type="date"],
+  .dark input[type="time"] {
+    border-radius: 8px !important;
+    overflow: hidden;
+  }
+
+  input[type="date"],
+  input[type="time"] {
+    border-radius: 8px !important;
+    overflow: hidden;
+  }
+
+  /* Intentar aplicar border-radius al contenedor interno del input de fecha */
+  .dark input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  .dark input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+    border-radius: 8px;
+    padding: 0;
+  }
+
+  input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+    border-radius: 8px;
+    padding: 0;
+  }
+
+  /* Estilos adicionales para mejorar la apariencia */
+  .dark input[type="date"]::-webkit-datetime-edit-text,
+  .dark input[type="date"]::-webkit-datetime-edit-month-field,
+  .dark input[type="date"]::-webkit-datetime-edit-day-field,
+  .dark input[type="date"]::-webkit-datetime-edit-year-field {
+    border-radius: 4px;
+    padding: 2px 4px;
+  }
+
+  input[type="date"]::-webkit-datetime-edit-text,
+  input[type="date"]::-webkit-datetime-edit-month-field,
+  input[type="date"]::-webkit-datetime-edit-day-field,
+  input[type="date"]::-webkit-datetime-edit-year-field {
+    border-radius: 4px;
+    padding: 2px 4px;
+  }
+
+  /* Estilos para opciones del select con esquinas redondeadas */
+  select option {
+    border-radius: 4px;
+    padding: 8px 12px;
+  }
+
+  .dark select option {
+    background-color: #111827;
+    color: #E6E9F0;
+  }
+
+  select option {
+    background-color: #FFFFFF;
+    color: #111827;
+  }
 }
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(135deg, #EAB308 0%, #FDE047 100%);
+    background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -80,7 +224,7 @@
 
   .bg-pattern {
     background-image:
-      radial-gradient(circle at 20% 50%, rgba(234, 179, 8, 0.03) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(234, 179, 8, 0.03) 0%, transparent 50%);
+      radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
   }
 }
